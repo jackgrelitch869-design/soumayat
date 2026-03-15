@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCENIC EL DORADO INC | Community, Preservation, and Public Good</title>
+  <meta name="description" content="Official website draft for SCENIC EL DORADO INC, a 501(c)(3) nonprofit organization serving El Dorado, Kansas through community enrichment, preservation, public engagement, and charitable programs." />
+  <style>
+    :root {
+      --primary: #1f4d3a;
+      --primary-dark: #143226;
+      --accent: #d5a94f;
+      --bg: #f7f4ee;
+      --surface: #ffffff;
+      --text: #1f2933;
+      --muted: #5b6875;
+      --border: #d9e0e6;
+      --soft: #eef5f1;
+      --danger: #8a1c1c;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 0.95rem;
+      padding: 10px 0;
+    }
+
+    .topbar-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--primary-dark);
+    }
+
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      box-shadow: var(--shadow);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 2px solid var(--primary);
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+    }
+
+    .hero {
+      background: linear-gradient(rgba(20,50,38,0.72), rgba(20,50,38,0.72)), url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff;
+      padding: 110px 0 90px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4.3rem);
+      line-height: 1.08;
+      margin: 0 0 18px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 760px;
+      color: rgba(255,255,255,0.93);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 { margin-top: 0; }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      color: var(--primary-dark);
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+
+    .grid-3, .grid-2, .grid-4 {
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      height: 100%;
+    }
+
+    .card h3, .card h4 {
+      margin-top: 0;
+      color: var(--primary-dark);
+    }
+
+    .soft {
+      background: var(--soft);
+    }
+
+    .stats {
+      text-align: center;
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .checklist {
+      padding-left: 18px;
+    }
+
+    .checklist li { margin-bottom: 10px; }
+
+    .cta {
+      background: linear-gradient(135deg, var(--primary), #356e56);
+      color: #fff;
+      border-radius: 28px;
+      padding: 42px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2, .cta p { color: #fff; }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font: inherit;
+      background: #fff;
+    }
+
+    textarea { min-height: 140px; resize: vertical; }
+
+    footer {
+      background: #10251c;
+      color: rgba(255,255,255,0.9);
+      padding: 70px 0 30px;
+    }
+
+    footer h3, footer h4 {
+      color: #fff;
+      margin-top: 0;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      margin-top: 26px;
+      padding-top: 18px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.72);
+    }
+
+    .policy {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      margin-top: 28px;
+    }
+
+    .notice {
+      background: #fff8e8;
+      border: 1px solid #f0d9a9;
+      color: #6f5317;
+      padding: 16px 18px;
+      border-radius: 14px;
+      margin-top: 18px;
+    }
+
+    .anchor-offset { scroll-margin-top: 100px; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .split, .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 90px 0 70px;
+      }
+
+      .cta {
+        padding: 28px;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-flex">
+      <div><strong>SCENIC EL DORADO INC</strong> | Registered 501(c)(3) Nonprofit Organization</div>
+      <div>5550 NW 20TH ST, EL DORADO, KS 67042 | <a href="mailto:info@SCENICELDORADO.org" style="color:#fff;">info@SCENICELDORADO.org</a></div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <span class="logo-badge">SE</span>
+        <div>
+          <div>SCENIC EL DORADO INC</div>
+          <small style="font-weight:600;color:var(--muted);">Community • Stewardship • Opportunity</small>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#mission">Mission</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#get-involved">Get Involved</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#policies">Policies</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" style="color:#f9d27f;">Building a stronger future together</span>
+          <h1>Preserving the beauty, spirit, and promise of El Dorado through nonprofit service.</h1>
+          <p>
+            SCENIC EL DORADO INC is a 501(c)(3) charitable nonprofit organization dedicated to strengthening community life in and around El Dorado, Kansas. Through education, beautification, preservation-minded projects, public engagement, volunteer service, and community-centered partnerships, our organization works to help local places and people thrive.
+          </p>
+          <div style="margin-top:24px; display:flex; flex-wrap:wrap; gap:12px;">
+            <a class="btn" href="#get-involved">Support Our Work</a>
+            <a class="btn btn-outline" href="#about">Learn More</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <h3>At a Glance</h3>
+          <p><strong>Organization:</strong> SCENIC EL DORADO INC</p>
+          <p><strong>Status:</strong> 501(c)(3) nonprofit organization</p>
+          <p><strong>Location:</strong> 5550 NW 20TH ST, EL DORADO, KS 67042</p>
+          <p><strong>Email:</strong> <a href="mailto:info@SCENICELDORADO.org" style="color:#fff;">info@SCENICELDORADO.org</a></p>
+          <p><strong>Focus:</strong> Community improvement, civic pride, local stewardship, and charitable public benefit</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="anchor-offset">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">About Us</span>
+          <h2>A nonprofit rooted in place, people, and long-term community care.</h2>
+          <p class="lead">
+            SCENIC EL DORADO INC exists to serve the public good by supporting projects and initiatives that celebrate the identity of El Dorado while encouraging responsible growth, stronger neighborhoods, local engagement, and charitable service. We believe that beautiful, welcoming, and well-supported communities create better outcomes for families, youth, seniors, and future generations.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Who We Are</h3>
+            <p>
+              We are a charitable nonprofit committed to initiatives that elevate quality of life and deepen community connection. Our work is guided by service, collaboration, public responsibility, and respect for local character.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Why It Matters</h3>
+            <p>
+              Communities grow stronger when people feel connected to where they live. Public spaces, local history, shared experiences, and civic participation all play a meaningful role in building a healthy and resilient town.
+            </p>
+          </div>
+          <div class="card">
+            <h3>How We Serve</h3>
+            <p>
+              We support charitable activities that may include beautification efforts, educational outreach, volunteer coordination, community events, local partnerships, and projects that preserve the visual and civic appeal of El Dorado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission" class="soft anchor-offset">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Mission & Vision</span>
+          <h2>Our mission is to enrich El Dorado through stewardship, service, and shared community purpose.</h2>
+          <p>
+            SCENIC EL DORADO INC works to promote charitable and educational efforts that enhance the visual appeal, community vitality, and public value of El Dorado. Our mission is to encourage civic pride, support projects that strengthen local identity, and create opportunities for residents, volunteers, and partners to participate in meaningful public-benefit work.
+          </p>
+          <p>
+            Our vision is a community where people feel connected, public spaces are cared for, local assets are appreciated, and nonprofit action helps create a more vibrant, inclusive, and welcoming future for everyone.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Core Values</h3>
+          <ul class="checklist">
+            <li><strong>Service:</strong> We put community benefit at the center of our work.</li>
+            <li><strong>Stewardship:</strong> We care for local places, relationships, and resources responsibly.</li>
+            <li><strong>Integrity:</strong> We operate with transparency, accountability, and respect.</li>
+            <li><strong>Collaboration:</strong> We believe durable impact is built through partnership.</li>
+            <li><strong>Inclusion:</strong> We aim to create opportunities for broad public participation.</li>
+            <li><strong>Sustainability:</strong> We value thoughtful efforts that support long-term good.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs" class="anchor-offset">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Programs & Initiatives</span>
+          <h2>Community-centered work designed to create lasting value.</h2>
+          <p class="lead">
+            The examples below reflect the type of charitable and educational programming SCENIC EL DORADO INC may support as part of its public-benefit mission.
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Community Beautification</h3>
+            <p>
+              Organizing volunteer days, cleanup projects, planting efforts, and visible improvements that help public-facing areas feel more welcoming, cared for, and connected to community identity.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Education & Public Awareness</h3>
+            <p>
+              Sharing educational materials, hosting workshops, and increasing public awareness around local history, stewardship, civic engagement, and the importance of community participation.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Preservation-Minded Support</h3>
+            <p>
+              Encouraging efforts that recognize and honor local places, stories, traditions, and features that contribute to the distinct character and pride of El Dorado.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Volunteer Mobilization</h3>
+            <p>
+              Building pathways for residents, families, students, professionals, and civic-minded supporters to give time, talent, and energy to projects that matter locally.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Community Partnerships</h3>
+            <p>
+              Working alongside residents, neighborhood groups, schools, civic leaders, service organizations, and charitable partners to pursue shared goals with stronger collective impact.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Public Benefit Projects</h3>
+            <p>
+              Supporting initiatives that improve community experience, expand access to engagement, and reinforce the idea that local progress can be practical, visible, and inclusive.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact" class="soft anchor-offset">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Impact Philosophy</span>
+          <h2>We measure success by public benefit, community trust, and sustained local involvement.</h2>
+          <p class="lead">
+            As a nonprofit organization, SCENIC EL DORADO INC is committed to work that creates meaningful value for the community. Strong impact is not only about one-time activity. It is about building momentum, trust, ownership, and visible improvement over time.
+          </p>
+        </div>
+        <div class="grid-4">
+          <div class="card stats"><span class="stat-num">People</span>Residents, volunteers, and supporters are at the center of our work.</div>
+          <div class="card stats"><span class="stat-num">Places</span>We care about the spaces that shape daily community life.</div>
+          <div class="card stats"><span class="stat-num">Partnerships</span>Collaboration expands what local service can achieve.</div>
+          <div class="card stats"><span class="stat-num">Purpose</span>Every effort should contribute to charitable public benefit.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="get-involved" class="anchor-offset">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Get Involved</span>
+          <h2>There are many ways to stand behind a stronger El Dorado.</h2>
+          <p>
+            Support from community members helps charitable organizations grow their reach and deepen their impact. Whether you want to volunteer, partner, contribute resources, or simply stay informed, your involvement matters.
+          </p>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Volunteer</h3>
+              <p>Join community projects, events, and service opportunities that bring people together around a shared purpose.</p>
+            </div>
+            <div class="card">
+              <h3>Donate</h3>
+              <p>Help sustain nonprofit work that advances local benefit, stewardship, and charitable programming.</p>
+            </div>
+            <div class="card">
+              <h3>Partner</h3>
+              <p>Collaborate as a local organization, civic group, business, school, or community leader.</p>
+            </div>
+            <div class="card">
+              <h3>Share</h3>
+              <p>Spread awareness about our mission and invite others to support the work of SCENIC EL DORADO INC.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cta">
+          <h2>Become part of the mission.</h2>
+          <p>
+            SCENIC EL DORADO INC welcomes support from individuals and organizations who believe in community stewardship, public benefit, and long-term local impact.
+          </p>
+          <p><strong>Email us:</strong> <a href="mailto:info@SCENICELDORADO.org" style="color:#fff;">info@SCENICELDORADO.org</a></p>
+          <p><strong>Mailing Address:</strong> 5550 NW 20TH ST, EL DORADO, KS 67042</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="soft anchor-offset">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Contact</span>
+          <h2>We would love to hear from you.</h2>
+          <p>
+            Whether you want to ask a question, discuss a partnership, support a charitable initiative, or learn more about our mission, please reach out.
+          </p>
+          <div class="card">
+            <h3>Contact Information</h3>
+            <p><strong>SCENIC EL DORADO INC</strong></p>
+            <p>5550 NW 20TH ST<br />EL DORADO, KS 67042</p>
+            <p>Email: <a href="mailto:info@SCENICELDORADO.org">info@SCENICELDORADO.org</a></p>
+            <p>Nonprofit status: 501(c)(3)</p>
+          </div>
+          <div class="notice">
+            This website draft includes an informational contact form layout only. To receive form submissions on a live website, add a backend service, hosting form handler, or third-party form platform.
+          </div>
+        </div>
+        <div class="card">
+          <h3>Send a Message</h3>
+          <form>
+            <input type="text" name="name" placeholder="Your full name" />
+            <input type="email" name="email" placeholder="Your email address" />
+            <input type="text" name="subject" placeholder="Subject" />
+            <textarea name="message" placeholder="How can we help?"></textarea>
+            <button class="btn" type="button">Submit</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="policies" class="anchor-offset">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">Policies</span>
+          <h2>Important website and nonprofit policy information.</h2>
+          <p class="lead">
+            The following policy text is included to give SCENIC EL DORADO INC a strong, credible website foundation. For legal compliance in a live production environment, these policies should be reviewed by qualified legal counsel and tailored to actual operations, fundraising methods, and state/federal requirements.
+          </p>
+        </div>
+
+        <div class="card policy" id="privacy-policy">
+          <h3>Privacy Policy</h3>
+          <p>
+            SCENIC EL DORADO INC respects the privacy of visitors, donors, volunteers, and community members. Any personal information voluntarily shared through email, contact forms, event registrations, donation tools, or other website interactions may be used to respond to inquiries, provide updates, process support requests, maintain organizational records, and improve the visitor experience.
+          </p>
+          <p>
+            We do not sell personal information. We may share limited information with trusted service providers when necessary to operate our website, manage communications, process donations, or support nonprofit administration, subject to appropriate safeguards.
+          </p>
+          <p>
+            Visitors may choose not to submit personal information through the website. Standard technical information, such as browser type, pages visited, and general site usage data, may be collected through website analytics or hosting services to understand performance and improve usability.
+          </p>
+          <p>
+            If you have questions about privacy practices, please contact us at <a href="mailto:info@SCENICELDORADO.org">info@SCENICELDORADO.org</a>.
+          </p>
+        </div>
+
+        <div class="card policy" id="terms-of-use">
+          <h3>Terms of Use</h3>
+          <p>
+            By using this website, you agree to use it for lawful and respectful purposes only. Content provided on this site is for general informational and nonprofit communication purposes. SCENIC EL DORADO INC may update, revise, or remove website content at any time without notice.
+          </p>
+          <p>
+            Users may not attempt to interfere with website operation, misuse contact channels, submit false information, copy protected content inappropriately, or engage in conduct that could harm the organization, its supporters, or the public.
+          </p>
+          <p>
+            All content on this website, including text, branding, layout, and original materials, may be protected by applicable law and should not be reused in misleading, unauthorized, or harmful ways.
+          </p>
+        </div>
+
+        <div class="card policy" id="donation-policy">
+          <h3>Donation Policy</h3>
+          <p>
+            SCENIC EL DORADO INC is a 501(c)(3) nonprofit organization. Donations are intended to support the charitable mission, nonprofit programming, and related operational needs of the organization in accordance with applicable law and internal governance practices.
+          </p>
+          <p>
+            Donors should retain personal records of contributions for tax and accounting purposes. Donation acknowledgments may be provided when applicable. Restricted gifts, if accepted, will be used in alignment with donor intent to the extent feasible and consistent with the organization’s mission and legal obligations.
+          </p>
+          <p>
+            Refund requests, if any, should be submitted promptly and will be reviewed on a case-by-case basis, particularly in situations involving duplicate transactions, processing errors, or other exceptional circumstances.
+          </p>
+        </div>
+
+        <div class="card policy" id="nondiscrimination-policy">
+          <h3>Nondiscrimination Policy</h3>
+          <p>
+            SCENIC EL DORADO INC is committed to fair and respectful treatment in its programs, communications, volunteer engagement, and organizational practices. We strive to foster an environment that welcomes broad community participation and reflects the public-serving values of a charitable nonprofit.
+          </p>
+          <p>
+            We support equal opportunity and do not seek to exclude people from participation in a manner inconsistent with applicable law, organizational mission, or legitimate program requirements.
+          </p>
+        </div>
+
+        <div class="card policy" id="accessibility-policy">
+          <h3>Accessibility Statement</h3>
+          <p>
+            SCENIC EL DORADO INC aims to make its website accessible and usable for as many people as possible. We seek to support clear content structure, readable design, keyboard-friendly navigation, and responsive access across devices.
+          </p>
+          <p>
+            If you experience difficulty using this website or accessing any information on it, please contact us at <a href="mailto:info@SCENICELDORADO.org">info@SCENICELDORADO.org</a> so we can work to provide the information in an accessible format.
+          </p>
+        </div>
+
+        <div class="card policy" id="volunteer-policy">
+          <h3>Volunteer Participation Policy</h3>
+          <p>
+            Volunteers are an important part of the mission of SCENIC EL DORADO INC. Volunteer roles may vary by project and may be subject to scheduling, supervision, safety expectations, conduct standards, and suitability for the specific activity involved.
+          </p>
+          <p>
+            The organization reserves the right to assign, modify, or discontinue volunteer opportunities as needed to protect participants, maintain mission alignment, and support safe and effective operations.
+          </p>
+        </div>
+
+        <div class="card policy" id="financial-transparency-policy">
+          <h3>Financial Transparency Statement</h3>
+          <p>
+            SCENIC EL DORADO INC values responsible stewardship of charitable resources. Funds and organizational assets are intended to be managed in support of the nonprofit mission, charitable obligations, and practical operating needs. Transparency, accountability, and integrity are core principles in how we approach governance and resource management.
+          </p>
+        </div>
+
+        <div class="card policy" id="copyright-policy">
+          <h3>Copyright & Content Use Policy</h3>
+          <p>
+            Unless otherwise stated, website content prepared by SCENIC EL DORADO INC is intended for informational use. You may reference the organization in good faith, but you may not reproduce, misrepresent, or commercially exploit original website content, branding, or materials in a way that implies endorsement or creates confusion.
+          </p>
+        </div>
+
+        <div class="card policy" id="disclaimer">
+          <h3>General Website Disclaimer</h3>
+          <p>
+            This website is provided for general informational purposes only and does not constitute legal, tax, financial, or professional advice. While SCENIC EL DORADO INC seeks to maintain accurate and useful information, content may change over time and may not reflect every current activity, policy update, or organizational development.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="grid-3">
+        <div>
+          <h3>SCENIC EL DORADO INC</h3>
+          <p>
+            A 501(c)(3) nonprofit organization dedicated to charitable public benefit, local stewardship, and community enrichment in El Dorado, Kansas.
+          </p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p><a href="#about" style="color:#fff;">About</a><br>
+          <a href="#programs" style="color:#fff;">Programs</a><br>
+          <a href="#get-involved" style="color:#fff;">Get Involved</a><br>
+          <a href="#policies" style="color:#fff;">Policies</a></p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>
+            5550 NW 20TH ST<br>
+            EL DORADO, KS 67042<br>
+            <a href="mailto:info@SCENICELDORADO.org" style="color:#fff;">info@SCENICELDORADO.org</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 SCENIC EL DORADO INC. All rights reserved. | 501(c)(3) Nonprofit Organization
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
